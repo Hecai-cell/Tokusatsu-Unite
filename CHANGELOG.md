@@ -3,7 +3,8 @@
 ## v1.0.3（2026-12-21）— 分发与部署说明整理
 
 ### 文档
-- 明确分发边界：GitHub 仓库只保存源码与默认资源；Releases 提供两个安装包 + 部署脚本/文档；**AI-Full 14 卷（约 25GB）不通过 GitHub 分发**，统一由网盘完整提供
+- 明确分发边界：GitHub 仓库只保存源码与默认资源；Releases 提供两个安装包 + 部署脚本/文档；**AI-Full 14 卷（约 25GB）不通过 GitHub 分发**，统一由夸克网盘完整提供（分享目录 `github-release`）
+- 补充夸克网盘链接：https://pan.quark.cn/s/3b3fecd5d61c?pwd=e3PG （提取码 `e3PG`）
 - README / INSTALL 重写为清晰的「获取方式 → 网盘下载 → 一键脚本 / 手动解压 → 自建在线下载」流程，列出 14 卷完整文件名与大小
 - `github-release/` 在仓库中说明为本地发布暂存目录并整体忽略，不进入代码仓库；根目录补充 `INSTALL.md` / `CHANGELOG.md`
 - 更新常见问题：说明为什么 Releases 没有 AI 分卷、分卷缺失/损坏如何排查
