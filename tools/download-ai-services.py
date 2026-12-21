@@ -7,12 +7,11 @@ Tokusatsu Unite —— AI 服务包「在线按需下载 / 部署」脚本
 「在线按需下载」思路：主程序安装包很小，AI 服务（ASR / TTS / BERT）按需下载。
 
 本脚本支持两种模式：
-  1. 在线下载模式：从指定的 URL 前缀逐卷下载分卷压缩包
-  2. 本地解压模式：把已从 GitHub Release / 网盘下载好的分卷放同一目录，脚本自动合并解压
+  1. 在线下载模式：从指定的 URL 前缀逐卷下载分卷压缩包（官方 AI-Full 分卷通过网盘分发，GitHub 不托管；自建直链时使用）
+  2. 本地解压模式：把已从网盘下载好的分卷放同一目录，脚本自动合并解压
 
 分卷说明（解压后得到 ai-services\\ 文件夹）：
-  - full 完整版：14 卷，约 25 GB，含 CUDA，适合有 NVIDIA 独显的机器（GPU 加速）
-  - cpu  轻量版：10 卷，约 18 GB，纯 CPU，无独显也能运行
+  - full 完整版：14 卷，约 25 GB，含 CUDA，需 NVIDIA 独显（GPU 加速）
 
 环境要求：Python 3.8+（仅用标准库，无需 pip 安装任何东西）
 
@@ -20,11 +19,11 @@ Tokusatsu Unite —— AI 服务包「在线按需下载 / 部署」脚本
   # 交互式（双击 bat 或直接运行，按提示操作）
   python download-ai-services.py
 
-  # 在线下载完整版（把分卷上传到 GitHub Release / 可直链的网盘后）
-  python download-ai-services.py --flavor full --base-url https://github.com/<你>/<repo>/releases/download/v1.0.0/
+  # 本地解压完整版（分卷在 D:\\downloads 下，推荐）
+  python download-ai-services.py --flavor full --local-dir D:\\downloads
 
-  # 本地分卷解压轻量版（分卷在 D:\\downloads 下）
-  python download-ai-services.py --flavor cpu --local-dir D:\\downloads
+  # 在线下载完整版（仅限自建直链 / 自备对象存储，需自行托管分卷）
+  python download-ai-services.py --flavor full --base-url https://你的域名/ai-services/
 
   # 指定解压目标（默认 %APPDATA%\\tokusatsu-unite，一般无需指定）
   python download-ai-services.py --flavor full --local-dir D:\\downloads --target "D:\\custom\\dir"
@@ -48,12 +47,6 @@ VOLUMES = {
         "count": 14,
         "desc": "完整版（含 CUDA，NVIDIA 独显 GPU 加速）",
         "size": "约 25 GB",
-    },
-    "cpu": {
-        "prefix": "TokusatsuUnite-AI-CPU-1.0.0.7z",
-        "count": 10,
-        "desc": "轻量版（纯 CPU，无独显也能运行）",
-        "size": "约 18 GB",
     },
 }
 
@@ -175,16 +168,13 @@ def ask(prompt, default=None):
 
 
 def _guess_local_dir(script_dir, flavor):
-    """自动探测分卷目录：优先脚本目录，其次脚本目录下的 AI-Full / AI-CPU 子目录。"""
+    """自动探测分卷目录：优先脚本目录，其次脚本目录下的 AI-Full 子目录。"""
     first = VOLUMES[flavor]['prefix'] + '.001'
-    candidates = [script_dir]
-    for sub in ('AI-Full', 'AI-CPU'):
-        candidates.append(os.path.join(script_dir, sub))
+    candidates = [script_dir, os.path.join(script_dir, 'AI-Full')]
     for c in candidates:
         if os.path.isfile(os.path.join(c, first)):
             return c
-    sub = 'AI-Full' if flavor == 'full' else 'AI-CPU'
-    p = os.path.join(script_dir, sub)
+    p = os.path.join(script_dir, 'AI-Full')
     return p if os.path.isdir(p) else script_dir
 
 
@@ -194,19 +184,9 @@ def interactive(script_dir):
     print("Tokusatsu Unite —— AI 服务包下载 / 部署")
     print("=" * 60)
 
-    # 版本
-    print("\n请选择要部署的 AI 服务版本：")
-    print("  1. 完整版（含 CUDA，约 25 GB）—— 有 NVIDIA 独显，GPU 加速")
-    print("  2. 轻量版（纯 CPU，约 18 GB）—— 无独显 / 纯 CPU 运行")
-    while True:
-        choice = ask("请输入 1 或 2", "2").strip()
-        if choice == "1":
-            flavor = "full"
-            break
-        if choice == "2":
-            flavor = "cpu"
-            break
-        print("  输入无效，请重新输入。")
+    # 版本（仅完整版）
+    flavor = "full"
+    print("\nAI 服务版本：完整版（含 CUDA，约 25 GB）—— 需 NVIDIA 独显（GPU 加速）")
 
     # 方式
     print("\n请选择获取方式：")
@@ -221,7 +201,7 @@ def interactive(script_dir):
     base_url = None
     local_dir = None
     if mode == "1":
-        base_url = ask("请输入分卷下载 URL 前缀（例如 https://github.com/<你>/<repo>/releases/download/v1.0.0）")
+        base_url = ask("请输入分卷下载 URL 前缀（自建直链，如 https://你的域名/ai-services/）")
     else:
         local_dir = ask("请输入分卷所在文件夹路径", _guess_local_dir(script_dir, flavor))
 
@@ -238,7 +218,7 @@ def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
 
     parser = argparse.ArgumentParser(description="Tokusatsu Unite AI 服务包下载 / 部署")
-    parser.add_argument("--flavor", choices=["full", "cpu"], help="版本：full 完整版 / cpu 轻量版")
+    parser.add_argument("--flavor", choices=["full"], help="版本：full 完整版（仅此一版）")
     parser.add_argument("--base-url", help="分卷下载 URL 前缀")
     parser.add_argument("--local-dir", help="已下载分卷所在的本地目录")
     parser.add_argument("--target", help="解压目标目录（默认 %%APPDATA%%\\tokusatsu-unite）")
@@ -322,8 +302,7 @@ def main():
     log("下一步：")
     log(f"  1. 确认 ai-services 文件夹位于：{os.path.join(target, 'ai-services')}")
     log("     即 %APPDATA%\\tokusatsu-unite\\ai-services\\（含 env、full-hub、IndexTTS-Bundle）")
-    log("  2. 若解压到了别处，请手动把 ai-services 整个文件夹移动到 %APPDATA%\\tokusatsu-unite\\ 下")
-    log("     （或点「设置 → AI 服务」→「打开 AI 服务目录」按钮查看正确位置）")
+    log("  2. 若解压到了别处，可在「设置 → AI 服务」点「选择 AI 服务目录」指向该 ai-services 文件夹")
     log("  3. 重启应用，「设置 → AI 服务」页提示消失后即可一键启动本地服务")
 
 

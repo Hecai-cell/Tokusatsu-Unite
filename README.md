@@ -93,7 +93,7 @@ Tokusatsu Unite 是一款运行在 Windows 桌面的可交互壁纸应用。它�
 | **标点恢复（Punc）** | `punc_ct-transformer_cn-en` | ASR 结果自动加标点 | 随 ASR 服务加载 |
 | **心情分类（Mood）** | BERT 序列分类模型（`transformers`，本地 `bert-hub/`） | 对话情感分析 → 心情值 | 本地 Python 服务，端口 6007 |
 
-> LLM 为云端化设计，不随项目分发；ASR / TTS / BERT 三个本地服务打包为独立分卷压缩包（约 25GB），支持在线按需下载，见[本地 AI 服务包](#本地-ai-服务包可选)。
+> LLM 为云端化设计，不随项目分发；ASR / TTS / BERT 三个本地服务打包为独立分卷压缩包（约 25GB），通过网盘完整提供，详见下文「AI 功能部署」。
 
 ---
 
@@ -109,17 +109,24 @@ npm run dev      # 开发模式（渲染进程热重载）
 
 ---
 
-## 📦 打包发布
+## 📦 发布与获取方式
+
+| 内容 | 位置 | 说明 |
+|---|---|---|
+| **源代码** | GitHub 仓库（根目录） | `main/`、`core/`、`preload/`、`renderer/`、`shared/`、`resources/`、`tools/`、`docs/` 等，不含安装包与 AI 分卷 |
+| **主程序安装包** | GitHub Releases | `Tokusatsu Unite Setup 1.0.0.exe`（约 360MB）、`Tokusatsu Unite 1.0.0.exe`（约 352MB） |
+| **部署脚本 / 文档** | GitHub Releases + 仓库 | `download-ai-services.py` / `.bat`、`README.md`、`INSTALL.md`、`CHANGELOG.md`、`LICENSE` |
+| **本地 AI 服务包（AI-Full）** | **网盘** | 14 卷约 25GB，**不上传 GitHub 仓库 / Releases**，网盘获取见下文 |
+
+### 打包发布（自行构建）
 
 ```bash
-npm run build           # NSIS 安装包（推荐）
-npm run build:portable  # 便携版（免安装）
+npm install
+npm run build           # NSIS 安装包（推荐）→ dist/
+npm run build:portable  # 便携版（免安装）→ dist/
 ```
 
-产物输出到 `dist/`：
-
-- `Tokusatsu Unite Setup 1.0.0.exe`（安装包，约 360MB）
-- `Tokusatsu Unite 1.0.0.exe`（便携版，约 352MB）
+> `github-release/` 仅是**本地发布暂存目录**（安装包、AI-Full 分卷、文档/脚本副本），已整体被 `.gitignore` 忽略，不进入代码仓库；需要自己分发时，把 `dist/` 的 exe 与 `github-release/` 的文档/脚本上传到自己的 Release 或网盘即可。
 
 ---
 
@@ -132,31 +139,48 @@ npm run build:portable  # 便携版（免安装）
 
 走云端（dmxapi）或自备本地 OpenAI 兼容服务（Ollama / LM Studio / llama.cpp），在设置页「LLM 配置」填 `api_url` + API Key。
 
-### 本地 AI 服务包（可选，在线按需下载）
+### 本地 AI 服务包（AI-Full，网盘下载）
 
-语音识别（ASR）、语音合成（TTS）、心情分类（BERT）三个本地服务打包为独立分卷压缩包，随主程序一起发布。分卷已分好（每个约 1.9GB，符合 GitHub Release 单文件 2GB 上限），放在 `github-release/AI-Full`（14 卷）下，可整目录上传 GitHub Release 或网盘。参考 my-neuro 的「在线按需下载」思路，主程序安装包保持轻量（约 350MB），AI 服务按需部署：
+语音识别（ASR）、语音合成（TTS）、心情分类（BERT）三个本地服务打包为独立分卷压缩包。**完整版 Full 共 14 卷，约 25GB**（含 CUDA，需 NVIDIA 独显做 GPU 加速）：
 
-| 版本 | 分卷 | 总大小 | 适用场景 |
-|---|---|---|---|
-| **完整版 Full** | `TokusatsuUnite-AI-Full-1.0.0.7z.001` ~ `.014`（14 卷） | 约 25 GB | 需 NVIDIA 独显，GPU 加速 TTS / ASR |
-
-**部署方式一：一键脚本（推荐）** —— `github-release/download-ai-services.py`（附 `download-ai-services.bat` 双击启动），支持在线下载与本地分卷解压，自动合并、解压到正确位置（`%APPDATA%\tokusatsu-unite\ai-services\`）并校验：
-
-```bash
-# 在线下载完整版（把分卷上传到 GitHub Release / 可直链网盘后）
-python download-ai-services.py --flavor full --base-url https://github.com/<你>/<repo>/releases/download/v1.0.0/
-
-# 本地分卷解压（分卷在 D:\downloads 下）
-python download-ai-services.py --flavor full --local-dir D:\downloads
-
-# 手动指定解压目标（默认已自动指向 %APPDATA%\tokusatsu-unite，一般无需指定）
-python download-ai-services.py --flavor full --local-dir D:\downloads --target "D:\custom\dir"
+```
+TokusatsuUnite-AI-Full-1.0.0.7z.001 ~ .013   各 1900.0 MB
+TokusatsuUnite-AI-Full-1.0.0.7z.014         1001.8 MB
 ```
 
-**部署方式二：手动解压** —— 下载全部分卷到同一文件夹，用 7-Zip 解压 `.001` 得到 `ai-services/`，放到**任意位置**（如 `D:\ai-services`），然后在「AI 服务」页点「选择 AI 服务目录」指向该文件夹，重启应用。
+> ⚠️ **AI-Full 不通过 GitHub 分发**：体积远超 GitHub 单文件 100MB 与常规仓库容量，所以仓库和 Releases 里都没有这些分卷。请从**网盘**下载完整 14 卷（缺任何一卷都无法解压）。
+>
+> 📥 **网盘链接 / 提取码**：（待作者补充）
+> 若链接失效，请到作者 B 站主页（喝彩の尘解说，UID `397072016`）置顶动态或本仓库 Releases 页说明查看最新链接。
+>
+> ℹ️ 仅提供 Full 版：当前打包的 torch 为 CUDA 版，单独删 CUDA 运行库无法得到可用的纯 CPU 版，故不再提供 AI-CPU 轻量版。纯壁纸/变身/字幕/心情显示等界面功能不依赖 AI 服务包，开箱即用。
 
+**部署方式一：一键脚本（推荐）** —— 从 Releases 或 `github-release/` 获取 `download-ai-services.py`（附 `download-ai-services.bat` 双击启动）。需要 Python 3.8+（仅标准库）：
+
+1. 把 14 个分卷下载到同一文件夹（与脚本放一起，或放在脚本旁的 `AI-Full/` 子目录）
+2. 双击 `download-ai-services.bat` → 选择「本地解压」→ 直接回车使用自动探测到的分卷目录
+3. 脚本自动合并、解压到 `%APPDATA%\tokusatsu-unite\ai-services\` 并校验关键文件
+4. 重启应用，「AI 服务」页黄色提示条消失即可一键启动本地服务
+
+```bash
+# 本地分卷解压（分卷在 D:\downloads 下）
+python tools/download-ai-services.py --flavor full --local-dir D:\downloads
+
+# 手动指定解压目标（默认已指向 %APPDATA%\tokusatsu-unite，一般无需指定）
+python tools/download-ai-services.py --flavor full --local-dir D:\downloads --target "D:\custom\dir"
+```
+
+**部署方式二：手动解压（无需 Python，需 7-Zip）** —— 14 卷放同一文件夹，用 7-Zip 解压 `.001`（自动合并全部分卷）得到 `ai-services/`，放到**任意位置**（如 `D:\ai-services`），然后在「设置 → AI 服务」页点「选择 AI 服务目录」指向该文件夹，重启应用。
+
+**部署方式三：自建在线下载（可选）** —— 脚本支持 `--base-url` 从任意直链逐卷下载（自行把 14 卷放到自己的服务器、对象存储或可直链网盘，文件名保持一致）：
+
+```bash
+python tools/download-ai-services.py --flavor full --base-url https://你的域名/ai-services/
+```
+
+> 官方 GitHub 仓库 / Releases **不托管** AI-Full 分卷，请勿把 `--base-url` 指向本项目 Releases；需直链下载时请自备存储。
 > 主程序会自动检测 AI 服务目录（默认 `%APPDATA%\tokusatsu-unite\ai-services\`）。「AI 服务」页会显示当前目录，可随时点「选择 AI 服务目录」改成你解压的位置，或点「打开目录」快速定位；目录缺失时显示黄色提示条。
-> 详细安装与环境说明见 `INSTALL.md`。
+> 详细安装与环境说明见 [`INSTALL.md`](INSTALL.md)。
 
 ---
 
@@ -185,10 +209,11 @@ electron-wallpaper-ai/
 ├── core/              # AI 链路（纯 Node，零 Electron 依赖）
 ├── shared/            # 共享事件定义 / 默认配置
 ├── resources/         # 图标、宠物图、变身音效/视频、参考音源、默认资源
-├── ai-services/       # 本地 AI 服务（TTS / ASR / BERT，体积大，单独分卷分发）
-├── wallpapers/        # 壁纸库（x.png 为默认壁纸）
-├── tools/             # 部署脚本（AI 服务在线下载 / 解压）
-└── github-release/    # GitHub Releases 上传文件（安装包 / 便携版 / AI 服务分卷 / 文档）
+├── ai-services/       # 本地 AI 服务（TTS / ASR / BERT），体积大，走网盘分卷，不入库
+├── wallpapers/        # 壁纸库（x.png 为默认壁纸，运行时生成，不入库）
+├── tools/             # 部署脚本（AI 服务本地解压 / 在线下载）
+├── docs/              # 配置与架构说明图
+└── github-release/    # 本地发布暂存（安装包 / AI-Full 分卷 / 文档脚本副本，不入库）
 ```
 
 ---

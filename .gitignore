@@ -4,13 +4,8 @@ node_modules/
 # 打包产物
 dist/
 
-# 发布产物（AI 服务分卷压缩包，体积巨大，不进入仓库）
-github-release/AI-Full/
-github-release/AI-CPU/
-github-release/AI-*/
-
-# 安装包（超过 GitHub 单文件 100MB 限制，改由 Releases 分发）
-github-release/*.exe
+# 本地发布暂存目录（安装包 / AI-Full 分卷 / 文档脚本副本，体积大，不进入仓库）
+github-release/
 
 # 临时目录
 _tmp_full/
