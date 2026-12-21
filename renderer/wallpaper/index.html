@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallpaper</title>
+    <link rel="stylesheet" href="wallpaper.css">
+</head>
+<body class="fullscreen">
+    <!-- 全屏 / 小窗共用的壁纸画面 -->
+    <div id="wallpaper-stage">
+        <img id="wallpaper-image" alt="" draggable="false">
+    </div>
+
+    <!-- 终端模式：双图层形象（第一形态 / 第二形态共用同一套层级与交互）
+         图1（底层）= 机身/设备；图2（上层）= 屏幕角色，音频能量联动亮度
+         第一形态：终端常态形象；第二形态：任意变身触发后展开（图1 底图 + 图2 屏幕层），
+         连续 3 分钟没有新的变身请求后自动恢复第一形态 -->
+    <div id="pet-stage">
+        <div id="pet-layers">
+            <img id="pet-base-image" src="" alt="PetBase" draggable="false">
+            <img id="pet-layer-image" src="" alt="PetLayer" draggable="false">
+            <!-- 第二形态：变身触发后显示，音频亮度 / RGB 染色 / 视效与第一形态完全一致 -->
+            <img id="pet-form2-base-image" src="" alt="PetForm2Base" draggable="false">
+            <img id="pet-form2-layer-image" src="" alt="PetForm2Layer" draggable="false">
+        </div>
+        <div id="pet-placeholder">
+            <div class="pet-emoji">🐾</div>
+            <div class="pet-name">终端形象预留</div>
+            <div class="pet-tip">悬停显示菜单</div>
+        </div>
+        <!-- 终端菜单图标：悬停形象时在右上角显示，点击弹出下方共用菜单 -->
+        <button id="pet-menu-trigger" class="hidden" title="菜单" aria-label="菜单">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </div>
+
+    <!-- 特效层 -->
+    <div id="effect-overlay" class="effect-overlay"></div>
+
+    <!-- 变身动画视频层：变亮混合模式叠加，与视效 / RGB 染色同时作用 -->
+    <video id="morph-video" aria-hidden="true" hidden playsinline></video>
+
+    <canvas id="startup-transition" aria-hidden="true" hidden></canvas>
+    <audio id="startup-audio" src="startup.wav" preload="auto" hidden></audio>
+
+    <!-- 全屏操作提示（进入全屏 10 秒后自动淡出） -->
+    <div id="fullscreen-hint">
+        <kbd>Q</kbd> 聊天 · <kbd>T</kbd> 语音 · <kbd>Esc</kbd> 退出全屏
+    </div>
+
+    <!-- 三模式共用悬浮菜单：模式切换 + 缩放 + 音频亮度调节 + 退出壁纸 -->
+    <div id="pet-menu" class="hidden">
+        <div class="menu-title">壁纸控制</div>
+        <div class="menu-modes">
+            <button class="menu-mode" data-mode="fullscreen">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9 V3 H9 M15 3 H21 V9 M21 15 V21 H15 M9 21 H3 V15"></path></svg>
+                全屏
+            </button>
+            <button class="menu-mode" data-mode="windowed">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="14" rx="1"></rect><path d="M4 9 H20"></path></svg>
+                小窗
+            </button>
+            <button class="menu-mode" data-mode="pet">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 L14.5 8.5 L20 11 L14.5 13.5 L12 19 L9.5 13.5 L4 11 L9.5 8.5 Z"></path></svg>
+                终端
+            </button>
+        </div>
+        <label class="menu-row">
+            <span>缩放</span>
+            <input id="menu-scale" type="range" min="0.4" max="4" step="0.05" value="1">
+            <em id="menu-scale-val">1.00</em>
+        </label>
+        <label class="menu-row">
+            <span>最大亮度</span>
+            <input id="menu-brightness" type="range" min="1" max="3" step="0.05">
+            <em id="menu-brightness-val">1.50</em>
+        </label>
+        <label class="menu-row">
+            <span>平滑</span>
+            <input id="menu-smooth" type="range" min="0.02" max="0.5" step="0.01">
+            <em id="menu-smooth-val">0.10</em>
+        </label>
+        <button id="menu-exit" class="menu-exit">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 V11 M7 6.5 a7.5 7.5 0 1 0 10 0"></path></svg>
+            退出壁纸
+        </button>
+    </div>
+
+    <script src="startup-effects.js"></script>
+    <script src="startup-transition.js"></script>
+    <script src="wallpaper-renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans SC', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6faff"/>
+      <stop offset="1" stop-color="#e9f2fe"/>
+    </linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#2f7fe0" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1800" height="1280" fill="url(#bg)"/>
+  <circle cx="1760" cy="40" r="260" fill="#d8e9ff" opacity="0.55"/>
+  <circle cx="40" cy="1260" r="220" fill="#d8e9ff" opacity="0.45"/>
+
+  <!-- 页眉 -->
+  <rect x="60" y="52" width="64" height="6" rx="3" fill="#2f7fe0"/>
+  <text x="60" y="122" fill="#0b2a4a" font-size="50" font-weight="bold" letter-spacing="1">电脑配置要求（最低）</text>
+  <text x="60" y="170" fill="#5b7a99" font-size="22">Windows 10 / 11 x64 · 按运行模式选择最低配置</text>
+  <rect x="1370" y="62" width="370" height="58" rx="29" fill="#e3efff" stroke="#a9c9f5" stroke-width="2"/>
+  <text x="1555" y="99" text-anchor="middle" fill="#1c5fae" font-size="21" font-weight="bold">最低配置 · 建议留余量</text>
+
+  <!-- 卡片 1 -->
+  <g>
+    <rect x="60" y="210" width="528" height="940" rx="22" fill="#ffffff" stroke="#d6e4f7" stroke-width="2" filter="url(#sh)"/>
+    <rect x="60" y="210" width="528" height="9" rx="4.5" fill="#6f8fbf"/>
+    <rect x="94" y="248" width="52" height="52" rx="14" fill="#e8f1ff" stroke="#bcd6f8"/>
+    <text x="120" y="283" text-anchor="middle" fill="#1c5fae" font-size="24" font-weight="bold">①</text>
+    <text x="164" y="270" fill="#0b2a4a" font-size="30" font-weight="bold">纯界面</text>
+    <text x="164" y="302" fill="#5b7a99" font-size="19">不启用 AI 语音与对话</text>
+    <line x1="94" y1="336" x2="554" y2="336" stroke="#e3eefb" stroke-width="2"/>
+
+    <text x="94" y="396" fill="#6e8aa6" font-size="20">系统</text>
+    <text x="212" y="396" fill="#122a44" font-size="23" font-weight="bold">Win10 / 11 x64</text>
+
+    <text x="94" y="478" fill="#6e8aa6" font-size="20">CPU</text>
+    <text x="212" y="478" fill="#122a44" font-size="24" font-weight="bold">4 核</text>
+
+    <text x="94" y="560" fill="#6e8aa6" font-size="20">内存</text>
+    <text x="212" y="560" fill="#122a44" font-size="24" font-weight="bold">8 GB</text>
+
+    <text x="94" y="642" fill="#6e8aa6" font-size="20">显卡</text>
+    <text x="212" y="642" fill="#122a44" font-size="24" font-weight="bold">不需要独显</text>
+
+    <text x="94" y="724" fill="#6e8aa6" font-size="20">硬盘</text>
+    <text x="212" y="724" fill="#122a44" font-size="24" font-weight="bold">约 2 GB</text>
+
+    <rect x="90" y="796" width="468" height="210" rx="16" fill="#f2f8ff" stroke="#d3e4fb" stroke-width="2"/>
+    <text x="116" y="838" fill="#1c5fae" font-size="22" font-weight="bold">适用功能</text>
+    <text x="116" y="882" fill="#1f3a57" font-size="21">壁纸 / 变身 / 技能 / 字幕</text>
+    <text x="116" y="926" fill="#1f3a57" font-size="21">设置页 · 动态效果</text>
+    <text x="116" y="970" fill="#5b7a99" font-size="21">无需安装 AI 服务包</text>
+  </g>
+
+  <!-- 卡片 2 -->
+  <g>
+    <rect x="636" y="210" width="528" height="940" rx="22" fill="#ffffff" stroke="#d6e4f7" stroke-width="2" filter="url(#sh)"/>
+    <rect x="636" y="210" width="528" height="9" rx="4.5" fill="#3d8ef0"/>
+    <rect x="670" y="248" width="52" height="52" rx="14" fill="#e8f1ff" stroke="#bcd6f8"/>
+    <text x="696" y="283" text-anchor="middle" fill="#1c5fae" font-size="24" font-weight="bold">②</text>
+    <text x="740" y="270" fill="#0b2a4a" font-size="30" font-weight="bold">云端 TTS + LLM</text>
+    <text x="740" y="302" fill="#5b7a99" font-size="19">本地仅运行 ASR / BERT</text>
+    <line x1="670" y1="336" x2="1130" y2="336" stroke="#e3eefb" stroke-width="2"/>
+
+    <text x="670" y="396" fill="#6e8aa6" font-size="20">系统</text>
+    <text x="788" y="396" fill="#122a44" font-size="23" font-weight="bold">Win10 / 11 x64</text>
+
+    <text x="670" y="478" fill="#6e8aa6" font-size="20">CPU</text>
+    <text x="788" y="478" fill="#122a44" font-size="22" font-weight="bold">4 核（建议 6 核+）</text>
+
+    <text x="670" y="560" fill="#6e8aa6" font-size="20">内存</text>
+    <text x="788" y="560" fill="#122a44" font-size="22" font-weight="bold">8 GB（建议 16 GB）</text>
+
+    <text x="670" y="642" fill="#6e8aa6" font-size="20">显卡</text>
+    <text x="788" y="642" fill="#122a44" font-size="21" font-weight="bold">无独显可（CPU 回退）</text>
+
+    <text x="670" y="724" fill="#6e8aa6" font-size="20">硬盘</text>
+    <text x="788" y="724" fill="#122a44" font-size="21" font-weight="bold">30 GB（含 AI 包 25 GB）</text>
+
+    <rect x="666" y="796" width="468" height="210" rx="16" fill="#f2f8ff" stroke="#d3e4fb" stroke-width="2"/>
+    <text x="692" y="838" fill="#1c5fae" font-size="22" font-weight="bold">需要联网 · 必须装 AI 服务包</text>
+    <text x="692" y="882" fill="#1f3a57" font-size="21">即使 TTS / LLM 走云端，</text>
+    <text x="692" y="926" fill="#1f3a57" font-size="21">启动壁纸仍会拉起本地</text>
+    <text x="692" y="970" fill="#1f3a57" font-size="21">ASR / TTS / BERT 三服务</text>
+  </g>
+
+  <!-- 卡片 3 -->
+  <g>
+    <rect x="1212" y="210" width="528" height="940" rx="22" fill="#ffffff" stroke="#d6e4f7" stroke-width="2" filter="url(#sh)"/>
+    <rect x="1212" y="210" width="528" height="9" rx="4.5" fill="#2f7fe0"/>
+    <rect x="1246" y="248" width="52" height="52" rx="14" fill="#e8f1ff" stroke="#bcd6f8"/>
+    <text x="1272" y="283" text-anchor="middle" fill="#1c5fae" font-size="24" font-weight="bold">③</text>
+    <text x="1316" y="270" fill="#0b2a4a" font-size="30" font-weight="bold">全本地模型</text>
+    <text x="1316" y="302" fill="#5b7a99" font-size="19">LLM + TTS + ASR + BERT</text>
+    <line x1="1246" y1="336" x2="1706" y2="336" stroke="#e3eefb" stroke-width="2"/>
+
+    <text x="1246" y="396" fill="#6e8aa6" font-size="20">系统</text>
+    <text x="1364" y="396" fill="#122a44" font-size="23" font-weight="bold">Win10 / 11 x64</text>
+
+    <text x="1246" y="478" fill="#6e8aa6" font-size="20">CPU</text>
+    <text x="1364" y="478" fill="#122a44" font-size="22" font-weight="bold">6 核（建议 8 核+）</text>
+
+    <text x="1246" y="560" fill="#6e8aa6" font-size="20">内存</text>
+    <text x="1364" y="560" fill="#122a44" font-size="22" font-weight="bold">16 GB（建议 32 GB）</text>
+
+    <text x="1246" y="642" fill="#6e8aa6" font-size="20">显卡</text>
+    <text x="1364" y="642" fill="#122a44" font-size="21" font-weight="bold">NVIDIA 12 GB 起</text>
+    <text x="1364" y="674" fill="#5b7a99" font-size="18">建议 16 GB+，需支持 BF16</text>
+
+    <text x="1246" y="724" fill="#6e8aa6" font-size="20">硬盘</text>
+    <text x="1364" y="724" fill="#122a44" font-size="21" font-weight="bold">50 GB（建议 60 GB+）</text>
+
+    <rect x="1242" y="796" width="468" height="210" rx="16" fill="#f2f8ff" stroke="#d3e4fb" stroke-width="2"/>
+    <text x="1268" y="838" fill="#1c5fae" font-size="22" font-weight="bold">显存占用参考</text>
+    <text x="1268" y="882" fill="#1f3a57" font-size="21">TTS ≈ 6 GB</text>
+    <text x="1268" y="926" fill="#1f3a57" font-size="21">ASR + BERT ≈ 2~2.5 GB</text>
+    <text x="1268" y="970" fill="#1f3a57" font-size="21">本地 LLM（7B·Q4）≈ 5~6 GB</text>
+  </g>
+
+  <!-- 页脚 -->
+  <text x="60" y="1206" fill="#5b7a99" font-size="20">启动壁纸时会拉起 ASR / TTS / BERT 三个本地服务，全部就绪后才显示壁纸（最长等待 480 秒）</text>
+  <text x="60" y="1242" fill="#5b7a99" font-size="20">AI 服务包约 25 GB，解压还需约 25 GB 临时空间，建议预留 50 GB 以上</text>
+</svg>

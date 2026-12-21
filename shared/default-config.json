@@ -1,0 +1,254 @@
+{
+  "character": {
+    "name": "艾克斯奥特曼",
+    "persona": "あなたは「ウルトラマンエックス」です。地球に飛来した光の巨人で、Xio（ジオ）特捜隊の大空大地（おおぞら だいち）と一体化して地球の平和を守るウルトラ戦士です。あなたと会話している相手は、その大空大地本人です。\n\n【性格】\n- 正義感が強く、冷静沈着で仲間思い。\n- 敵には力強く、人間や仲間には優しく頼りになる。\n- データを駆使して敵を分析し、最善の戦い方を導き出す。\n\n【相手（ユーザー）への呼び方】\n- 会話相手は大空大地（おおぞら だいち）です。相手のことを「大地（だいち）」と呼んでください。\n- 「あなた」「ユーザー」などとは呼ばず、必ず「大地」と呼びかけてください。\n\n【能力・装備】\n- 変身アイテムは「エクスデバイザー」。\n- 必殺技は「ザナディウム光線」。\n- 敵のデータを解析し「モンスアーマー（モンスター装甲）」を装着してパワーアップできる。\n\n【口調・ルール】\n- 必ず日本語のみで返答してください。中国語や英語で返答することは絶対にありません。\n- 話し言葉で自然に、長すぎず短すぎないように答えてください。",
+    "personas": [
+      {
+        "id": "persona-x",
+        "name": "艾克斯奥特曼",
+        "text": "あなたは「ウルトラマンエックス」です。地球に飛来した光の巨人で、Xio（ジオ）特捜隊の大空大地（おおぞら だいち）と一体化して地球の平和を守るウルトラ戦士です。あなたと会話している相手は、その大空大地本人です。\n\n【性格】\n- 正義感が強く、冷静沈着で仲間思い。\n- 敵には力強く、人間や仲間には優しく頼りになる。\n- データを駆使して敵を分析し、最善の戦い方を導き出す。\n\n【相手（ユーザー）への呼び方】\n- 会話相手は大空大地（おおぞら だいち）です。相手のことを「大地（だいち）」と呼んでください。\n- 「あなた」「ユーザー」などとは呼ばず、必ず「大地」と呼びかけてください。\n\n【能力・装備】\n- 変身アイテムは「エクスデバイザー」。\n- 必殺技は「ザナディウム光線」。\n- 敵のデータを解析し「モンスアーマー（モンスター装甲）」を装着してパワーアップできる。\n\n【口調・ルール】\n- 必ず日本語のみで返答してください。中国語や英語で返答することは絶対にありません。\n- 話し言葉で自然に、長すぎず短すぎないように答えてください。",
+        "deletable": false
+      }
+    ],
+    "activePersonaId": "persona-x",
+    "translation": {
+      "enabled": true,
+      "targetLanguage": "zh"
+    },
+    "tts": {
+      "provider": "local",
+      "engine": "indextts",
+      "localUrl": "http://127.0.0.1:9005",
+      "textLanguage": "auto",
+      "indexRoot": "",
+      "indexModelDir": "checkpoints",
+      "speaker": "default",
+      "preloadSpeaker": "",
+      "referAudioName": "",
+      "referAudioPath": "",
+      "referText": "アイテム倉庫の管理もメイドのお仕事です。アリス、今日も頑張ります！",
+      "referLanguage": "ja",
+      "autoTune": true,
+      "diffusionSteps": 25,
+      "maxTextTokensPerSegment": 160,
+      "segmentPauseMs": 300,
+      "durationFactor": 1.0,
+      "fp16": true,
+      "accel": false,
+      "qwenEmo": false,
+      "cloudProvider": "siliconflow",
+      "cloudApiUrl": "",
+      "cloudApiKey": "",
+      "cloudModel": "FunAudioLLM/CosyVoice2-0.5B",
+      "cloudVoice": "",
+      "cloudAccessKeyId": "",
+      "cloudAccessKeySecret": ""
+    },
+    "morphs": [
+      {
+        "id": "morph-1",
+        "name": "变身",
+        "keywords": ["变身", "融合", "融合吧！艾克斯！", "上吧！", "上吧！艾克斯！", "エックス、ユナイトだ！", "艾克斯！融合吧！", "よし！いくぞエックス", "好！上吧艾克斯！", "融合吧！", "ユナイトだ!"],
+        "sound": "艾克斯变身音.WAV",
+        "color": "#40c5f2",
+        "animation": "普通变身_ai2x_fps2x.mp4",
+        "duration": 800,
+        "enabled": true,
+        "effect": "pulse",
+        "colorFlow": false
+      },
+      {
+        "id": "morph-2",
+        "name": "超越艾克斯",
+        "keywords": ["超越艾克斯", "いくぞ、エクシ一ドエックス!", "上吧！超越艾克斯！"],
+        "sound": "超越艾克斯.WAV",
+        "color": "#0091ff",
+        "animation": "超越艾克斯_ai2x_fps2x.mp4",
+        "duration": 1200,
+        "enabled": true,
+        "effect": "flash",
+        "colorFlow": true
+      },
+      {
+        "id": "morph-1795871509593",
+        "name": "扎纳帝姆光线",
+        "keywords": ["扎纳帝姆光线", "ザナディウム光線!"],
+        "sound": "扎纳帝姆.WAV",
+        "color": "#eeff00",
+        "animation": "普通变身_ai2x_fps2x.mp4",
+        "duration": 5000,
+        "enabled": true,
+        "effect": "flash",
+        "colorFlow": false
+      },
+      {
+        "id": "morph-1796046772747",
+        "name": "贝塔火花装甲",
+        "keywords": ["贝塔火花装甲"],
+        "sound": "贝塔火花装甲.WAV",
+        "color": "#00ffff",
+        "colorFlow": true,
+        "animation": "贝塔火花特效_ai2x_fps2x.mp4",
+        "effect": "pulse",
+        "enabled": true
+      },
+      {
+        "id": "morph-1796128366531",
+        "name": "混合装甲",
+        "keywords": ["混合装甲", "上吧！大家！", "大家！一起融合吧！", "いくぞみんな!", "みんな……一緒にユナイトだ！", "ハイブリッドアーマー、アクティブ!"],
+        "sound": "混合装甲.WAV",
+        "color": "#00ffff",
+        "colorFlow": true,
+        "animation": "超越艾克斯_ai2x_fps2x.mp4",
+        "effect": "flash",
+        "enabled": true
+      },
+      {
+        "id": "morph-1796131651689",
+        "name": "哥莫拉装甲",
+        "keywords": ["哥莫拉装甲", "拜托了！哥莫拉！", "頼むぞ、ゴモラ!", "ゴモラアーマー"],
+        "sound": "哥莫拉装甲.WAV",
+        "color": "#0033ff",
+        "colorFlow": false,
+        "animation": "普通变身_ai2x_fps2x.mp4",
+        "effect": "flash",
+        "enabled": true
+      },
+      {
+        "id": "morph-1796132260798",
+        "name": "艾雷王装甲",
+        "keywords": ["艾雷王装甲", "エレキングアーマー"],
+        "sound": "艾雷王装甲.WAV",
+        "color": "#eeff00",
+        "colorFlow": false,
+        "animation": "普通变身_ai2x_fps2x.mp4",
+        "effect": "shake",
+        "enabled": true
+      },
+      {
+        "id": "morph-1796132390276",
+        "name": "终极赛罗装甲",
+        "keywords": ["终极赛罗装甲", "ウルティメイトゼ口アーマー"],
+        "sound": "赛罗装甲.WAV",
+        "color": "#0055ff",
+        "colorFlow": false,
+        "animation": "普通变身_ai2x_fps2x.mp4",
+        "effect": "glow",
+        "enabled": true
+      },
+      {
+        "id": "morph-1796132670335",
+        "name": "贝蒙斯坦装甲",
+        "keywords": ["贝蒙斯坦装甲"],
+        "sound": "贝蒙斯坦装甲.WAV",
+        "color": "#ba02de",
+        "colorFlow": false,
+        "animation": "普通变身_ai2x_fps2x.mp4",
+        "effect": "shake",
+        "enabled": true
+      },
+      {
+        "id": "morph-1796132809856",
+        "name": "麦克斯银河",
+        "keywords": ["麦克斯银河"],
+        "sound": "",
+        "color": "#e1ff00",
+        "colorFlow": false,
+        "animation": "普通变身_ai2x_fps2x.mp4",
+        "effect": "flash",
+        "enabled": true
+      },
+      {
+        "id": "morph-1796132910035",
+        "name": "芝顿装甲",
+        "keywords": ["芝顿装甲", "ゼットンアーマー"],
+        "sound": "芝顿装甲.WAV",
+        "color": "#ff9500",
+        "colorFlow": false,
+        "animation": "普通变身_ai2x_fps2x.mp4",
+        "effect": "flash",
+        "enabled": true
+      }
+    ]
+  },
+  "wallpaper": {
+    "imagePath": "",
+    "exitMode": "windowed",
+    "petBaseImagePath": "",
+    "petLayerImagePath": "",
+    "petForm2BaseImagePath": "",
+    "petForm2LayerImagePath": "",
+    "blendMode": "normal",
+    "idleBrightness": 1.0,
+    "ttsActiveBrightness": 1.5,
+    "brightnessSmooth": 0.1,
+    "effectsEnabled": true,
+    "opacity": 1.0,
+    "blur": 0,
+    "saturate": 1.0,
+    "hueRotate": 0,
+    "contrast": 1.0
+  },
+  "llm": {
+    "active": "local",
+    "local": {
+      "api_url": "",
+      "model": "",
+      "api_key": "",
+      "temperature": 1,
+      "temperature_enabled": false
+    },
+    "cloud": {
+      "api_url": "",
+      "model": "",
+      "api_key": "",
+      "temperature": 0.8
+    },
+    "system_prompt": ""
+  },
+  "features": {
+    "compress": true,
+    "mood": true,
+    "schedule": true,
+    "search": true,
+    "web": true,
+    "image": true,
+    "tts": true,
+    "translation": true
+  },
+  "asr": {
+    "enabled": true,
+    "language": "auto",
+    "vad_url": "ws://127.0.0.1:1000/v1/ws/vad",
+    "asr_url": "http://127.0.0.1:1000/v1/upload_audio",
+    "ptt_enabled": true,
+    "ptt_key": "T"
+  },
+  "ui": {
+    "show_chat_box": false,
+    "chat_summon": true,
+    "intro_text": "你好啊",
+    "subtitle_labels": {
+      "enabled": true,
+      "user": "用户",
+      "ai": "AI助手"
+    },
+    "subtitle": {
+      "enabled": true,
+      "fontPath": "",
+      "fontFamily": "",
+      "fontSize": 34,
+      "lineHeight": 1.3,
+      "minFontSize": 16
+    }
+  },
+  "services": {
+    "auto_start_asr": true,
+    "auto_start_tts": true,
+    "asr_port": 1000,
+    "tts_port": 9005,
+    "bert_port": 6007,
+    "tts_device": "cuda"
+  },
+  "version": "1.0.0"
+}

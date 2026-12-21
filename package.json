@@ -1,0 +1,54 @@
+{
+  "name": "tokusatsu-unite",
+  "version": "1.0.0",
+  "description": "Tokusatsu Unite - 可交互的桌面壁纸 AI 助手（艾克斯奥特曼）",
+  "main": "main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable",
+    "check": "node --check main/index.js && node --check main/windows.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.myneuro.tokusatsuunite",
+    "productName": "Tokusatsu Unite",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": ["nsis"],
+      "icon": "resources/icons/app.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "runAfterFinish": true
+    },
+    "extraResources": [
+      { "from": "resources/wallpaper-images", "to": "wallpaper-images" },
+      { "from": "resources/character-uploads", "to": "character-uploads" },
+      { "from": "resources/pet", "to": "pet" },
+      { "from": "resources/reference-audio", "to": "reference-audio" },
+      { "from": "shared/default-config.json", "to": "default-config.json" },
+      { "from": "resources/defaults", "to": "defaults" }
+    ],
+    "asarUnpack": ["renderer/wallpaper/startup.wav"],
+    "files": [
+      "main/**/*",
+      "preload/**/*",
+      "renderer/**/*",
+      "shared/**/*",
+      "core/**/*",
+      "package.json"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+@font-face {
+    font-family: "Unite Noto";
+    src: url("assets/NotoSansSC-VF.ttf") format("truetype");
+    font-weight: 400 900;
+    font-display: swap;
+}
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; min-height: 100%; background: #040b10; color: #e6f8fc; }
+body { font: 14px "Unite Noto", "Microsoft YaHei", sans-serif; }
+#player { position: relative; }
+#screen { position: relative; }
+canvas { display: block; width: 100vw; height: 100vh; }
+#loading { position: absolute; left: 6%; top: 5%; color: #a9d2de; }
+body.player #player { max-width: 1250px; margin: 0 auto; }
+body.player #screen { margin: 0 auto; width: min(100%, max(420px, calc((100vh - 132px) * 16 / 9))); }
+body.player canvas { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+#controls { margin: 0 auto; max-width: 1110px; padding: 12px 10px 14px; }
+#chapters, .transport { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.transport { margin-top: 9px; }
+button { background: #0b212e; color: #c9e8ed; font: inherit; padding: 6px 10px; border: 1px solid #256176; cursor: pointer; }
+button:hover, button[aria-pressed=true], button[aria-current=true] { color: #f1fcff; background: #123c4a; border-color: #45e6ff; }
+button:focus-visible, summary:focus-visible { outline: 2px solid #e8b23a; outline-offset: 2px; }
+#seek { flex: 1; min-width: 72px; accent-color: #45e6ff; }
+#clock { color: #9bc4ce; font: 13px Consolas, monospace; white-space: nowrap; }
+details { margin: 10px 0 0; color: #aed3dd; }
+summary { cursor: pointer; width: fit-content; }
+.transcript { max-width: 75ch; line-height: 1.65; }
+.transcript button { padding: 2px 7px; margin-right: 5px; }

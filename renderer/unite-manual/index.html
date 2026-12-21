@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>unite企划</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="player.css">
+    <script src="timeline.js" defer></script>
+    <script src="motion.js" defer></script>
+    <script src="player.js" defer></script>
+</head>
+<body>
+    <main id="player">
+        <div id="screen">
+            <canvas id="stage" aria-label="unite企划动画"></canvas>
+            <p id="loading" role="status">正在载入动画…</p>
+        </div>
+        <div id="controls" hidden>
+            <div id="chapters" role="group" aria-label="动画章节"></div>
+            <div class="transport">
+                <button id="play" type="button" aria-label="播放">播放</button>
+                <button id="subtitles" type="button" aria-pressed="true">口播字幕</button>
+                <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="播放进度">
+                <output id="clock" for="seek">00:00 / 01:28</output>
+            </div>
+            <details>
+                <summary>文字版说明与操作</summary>
+                <div class="transcript" id="transcript">
+                    <p>在设置控制台的「UNITE」页启动完整功能。按住 T 说话，松开后提交。按 Q 可打开聊天窗并输入文字。</p>
+                    <p>可在「角色设定」修改人设，在「LLM 配置」检查本地或云端模型，在「TTS 模型」选择音色，在「小屏 / 字幕」调整显示。</p>
+                </div>
+            </details>
+        </div>
+    </main>
+</body>
+</html>

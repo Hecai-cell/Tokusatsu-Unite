@@ -1,0 +1,35 @@
+# 依赖
+node_modules/
+
+# 打包产物
+dist/
+
+# 发布产物（AI 服务分卷压缩包，体积巨大，不进入仓库）
+github-release/AI-Full/
+github-release/AI-CPU/
+github-release/AI-*/
+
+# 安装包（超过 GitHub 单文件 100MB 限制，改由 Releases 分发）
+github-release/*.exe
+
+# 临时目录
+_tmp_full/
+_tmp_cpu/
+
+# 本地 AI 服务（模型权重与运行库，体积巨大，不进入仓库）
+ai-services/
+
+# 运行时生成 / 用户上传（保留 defaults/ 作为默认副本）
+wallpapers/
+resources/character-uploads/
+resources/morph-sounds/
+resources/morph-videos/
+
+# 日志与临时文件
+boot-log.txt
+nul.txt
+*.log
+
+# Python 缓存
+__pycache__/
+*.pyc

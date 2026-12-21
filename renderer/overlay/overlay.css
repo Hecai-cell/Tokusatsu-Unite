@@ -1,0 +1,132 @@
+/* overlay.css - 全屏覆盖层：字幕 + 录音指示（窗口本身永久透明穿透） */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+/* ============================================================
+   全屏字幕（参考 my-neuro live-2d：底部居中、白字黑描边）
+   ============================================================ */
+#subtitle-container {
+    position: fixed;
+    /* 位置由 JS 按配置 ui.subtitle.posX/posY（百分比）设置；默认底部居中。
+       底部锚定（bottom）向上生长，长文本不会超出屏幕下缘被遮挡 */
+    left: 50%;
+    bottom: 7vh;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 72%;
+    max-height: 34vh;
+    padding: 12px 28px;
+    z-index: 1000;
+    display: none;
+    text-align: center;
+    overflow: hidden;             /* 允许 JS 内部滚动（scrollTop），但不显示滚动条 */
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    pointer-events: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#subtitle-container.visible {
+    display: block;
+    animation: subtitle-in 0.18s ease-out;
+}
+
+@keyframes subtitle-in {
+    from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+#subtitle-text {
+    color: #ffffff;
+    font-size: 34px;                 /* 可被 JS 按配置覆盖 */
+    margin: 0;
+    line-height: 1.3;
+    font-weight: 800;
+    text-shadow:
+        -1px -1px 0 #000, 1px -1px 0 #000,
+        -1px  1px 0 #000, 1px  1px 0 #000,
+        0 0 8px rgba(0, 0, 0, 0.75);
+}
+
+/* ============================================================
+   录音指示器（T 键；采集在隐藏窗口，这里只显示状态）
+   ============================================================ */
+#recording-indicator {
+    position: fixed;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    background: rgba(20, 20, 28, 0.72);
+    border: 1px solid rgba(255, 90, 90, 0.55);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 15px;
+    z-index: 1001;
+    pointer-events: none;
+    backdrop-filter: blur(6px);
+}
+
+#recording-indicator.visible {
+    display: flex;
+}
+
+.rec-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff4d4f;
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.7);
+    animation: rec-pulse 1.1s infinite;
+}
+
+#recording-time {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+}
+
+@keyframes rec-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.6); }
+    70%  { box-shadow: 0 0 0 10px rgba(255, 77, 79, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0); }
+}
+
+/* ============================================================
+   台词动画（overlay-anim 类型，颜色由 --anim-color 自定义）
+   ============================================================ */
+#subtitle-container.overlay-flash {
+    animation: subtitle-flash 0.5s ease-out;
+}
+
+#subtitle-container.overlay-pulse {
+    animation: subtitle-pulse 0.6s ease-in-out;
+}
+
+@keyframes subtitle-flash {
+    0%   { opacity: 1; text-shadow: 0 0 0 var(--anim-color, #FFD700); }
+    30%  { opacity: 1; text-shadow: 0 0 26px var(--anim-color, #FFD700), 0 0 8px #000; }
+    100% { opacity: 1; text-shadow: 0 0 0 var(--anim-color, #FFD700), 0 0 8px rgba(0,0,0,0.75); }
+}
+
+@keyframes subtitle-pulse {
+    0%   { transform: translateX(-50%) scale(1); }
+    50%  { transform: translateX(-50%) scale(1.08); text-shadow: 0 0 22px var(--anim-color, #FF6EC7); }
+    100% { transform: translateX(-50%) scale(1); }
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overlay</title>
+    <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+    <!-- 全屏字幕（底部居中，参考 live-2d 样式：白字黑描边） -->
+    <div id="subtitle-container">
+        <p id="subtitle-text"></p>
+    </div>
+
+    <!-- T 键录音状态指示器（ASR 采集在独立的隐藏窗口，这里只显示状态） -->
+    <div id="recording-indicator">
+        <span class="rec-dot"></span>
+        <span class="rec-text">录音中... 再按一次 T 结束</span>
+        <span id="recording-time">0.0s</span>
+    </div>
+
+    <script src="overlay.js"></script>
+</body>
+</html>

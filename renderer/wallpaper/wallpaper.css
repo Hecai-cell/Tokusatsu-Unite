@@ -1,0 +1,476 @@
+/* wallpaper.css - 三模式壁纸：fullscreen（全屏） / windowed（小窗） / pet（终端） */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* 终端模式窗口透明；全屏/小窗由 wallpaper-stage 自己的背景铺满 */
+    background: transparent;
+    user-select: none;
+}
+
+/* ============================================================
+   壁纸画面（全屏 + 小窗）
+   ============================================================ */
+#wallpaper-stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+#wallpaper-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.1s ease;
+    transform-origin: center;
+    /* 禁止原生图片拖拽（否则拖动画面时会冒出跟随光标的“幽灵图”，看着像放大/偏移） */
+    -webkit-user-drag: none;
+}
+
+/* ============================================================
+   终端形象（终端模式）
+   ============================================================ */
+#pet-stage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 300px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+/* 终端双层形象容器：绝对定位填满 #pet-stage，不参与 flex 布局，避免挤压占位符 */
+#pet-layers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+}
+
+#pet-base-image,
+#pet-layer-image,
+#pet-form2-base-image,
+#pet-form2-layer-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 92%;
+    max-height: 92%;
+    object-fit: contain;
+    /* 禁止原生图片拖拽（否则拖动形象时会出现跟随光标的“幽灵图”，看着像放大/偏移） */
+    -webkit-user-drag: none;
+    /* 第一 / 第二形态切换时淡入淡出 */
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+/* 图2（上层屏幕角色）：亮度由 JS 按音频能量动态设置 filter: brightness(...) */
+#pet-layer-image,
+#pet-form2-layer-image {
+    pointer-events: none;
+    /* 变身染色进入/退出平滑过渡（与壁纸画面一致），染色持续到变身结束 */
+    transition: filter 0.25s ease, opacity 0.35s ease, visibility 0.35s ease;
+}
+
+/* 第二形态（终端变身形态）：默认隐藏，变身触发后淡入；3 分钟无变身请求淡回第一形态 */
+#pet-form2-base-image,
+#pet-form2-layer-image {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#pet-layers.form2 #pet-base-image,
+#pet-layers.form2 #pet-layer-image {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#pet-layers.form2 #pet-form2-base-image,
+#pet-layers.form2 #pet-form2-layer-image {
+    opacity: 1;
+    visibility: visible;
+}
+
+#pet-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.pet-emoji {
+    font-size: 96px;
+    line-height: 1;
+    animation: pet-float 2.6s ease-in-out infinite;
+}
+
+.pet-name {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.pet-tip {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+@keyframes pet-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-9px); }
+}
+
+/* ============================================================
+   模式切换：body class 控制显隐
+   ============================================================ */
+body.pet #wallpaper-stage { display: none; }
+body.pet #pet-stage { display: flex; }
+
+body.fullscreen #wallpaper-stage,
+body.windowed #wallpaper-stage { display: block; }
+
+/* 小窗：圆角描边 + 自定义拖拽（renderer pointerdown → 主进程 setPosition），
+   保留右键菜单与双击全屏；边缘拉伸仍由主进程 resizable 提供 */
+body.windowed #wallpaper-stage {
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    cursor: grab;
+}
+
+body.windowed #wallpaper-stage:active { cursor: grabbing; }
+
+body.pet #pet-stage { cursor: grab; }
+body.pet #pet-stage:active { cursor: grabbing; }
+
+body.pet { cursor: default; }
+
+/* ============================================================
+   全屏操作提示
+   ============================================================ */
+#fullscreen-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    padding: 8px 18px;
+    background: rgba(0, 0, 0, 0.45);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    border-radius: 20px;
+    z-index: 1100;
+    pointer-events: none;
+    opacity: 0.95;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    white-space: nowrap;
+}
+
+#fullscreen-hint.hint-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#fullscreen-hint kbd {
+    display: inline-block;
+    padding: 1px 7px;
+    margin: 0 2px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.18);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* ============================================================
+   三模式共用悬浮菜单（模式切换 + 缩放 + 亮度调节 + 退出）
+   ============================================================ */
+
+/* 终端菜单图标：悬停形象时在形象右上角显示的三横线按钮（照抄 dsh-pet 风格） */
+#pet-menu-trigger {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1250;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid rgba(69, 230, 255, 0.5);
+    border-radius: 8px;
+    background: rgba(7, 18, 26, 0.72);
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+    box-shadow: 0 0 12px rgba(69, 230, 255, 0.25), 0 3px 10px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+#pet-menu-trigger .bar {
+    width: 16px;
+    height: 2px;
+    border-radius: 1px;
+    background: #45e6ff;
+    box-shadow: 0 0 6px rgba(69, 230, 255, 0.7);
+}
+
+#pet-menu-trigger:hover {
+    background: rgba(69, 230, 255, 0.18);
+    border-color: #45e6ff;
+    box-shadow: 0 0 18px rgba(69, 230, 255, 0.5);
+    transform: scale(1.06);
+}
+
+#pet-menu-trigger.hidden { display: none; }
+
+#pet-menu {
+    position: fixed;
+    z-index: 1300;
+    width: 216px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(7, 18, 26, 0.72);
+    border: 1px solid rgba(69, 230, 255, 0.5);
+    box-shadow:
+        0 0 0 1px rgba(69, 230, 255, 0.08) inset,
+        0 0 22px rgba(69, 230, 255, 0.2),
+        0 8px 28px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(14px) saturate(1.3);
+    color: #f0fafc;
+    font-size: 12px;
+    -webkit-app-region: no-drag;
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+#pet-menu.hidden { display: none; }
+
+.menu-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(69, 230, 255, 0.25);
+    color: #45e6ff;
+    text-shadow: 0 0 8px rgba(69, 230, 255, 0.5);
+}
+
+.menu-modes {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.menu-mode {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 0;
+    border: 1px solid rgba(69, 230, 255, 0.3);
+    border-radius: 6px;
+    background: rgba(69, 230, 255, 0.04);
+    color: #a9d2de;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.menu-mode svg { flex: none; }
+
+.menu-mode:hover {
+    background: rgba(69, 230, 255, 0.12);
+    color: #f0fafc;
+    border-color: #45e6ff;
+}
+
+.menu-mode.active {
+    background: linear-gradient(135deg, rgba(47, 127, 224, 0.9), rgba(34, 184, 216, 0.9));
+    border-color: #45e6ff;
+    color: #fff;
+    box-shadow: 0 0 12px rgba(69, 230, 255, 0.4);
+}
+
+.menu-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.menu-row > span {
+    width: 52px;
+    flex: none;
+    color: #a9d2de;
+}
+
+.menu-row input[type="range"] {
+    flex: 1;
+    min-width: 0;
+    accent-color: #45e6ff;
+}
+
+.menu-row em {
+    width: 34px;
+    text-align: right;
+    font-style: normal;
+    color: #45e6ff;
+    text-shadow: 0 0 6px rgba(69, 230, 255, 0.5);
+    font-variant-numeric: tabular-nums;
+}
+
+.menu-exit {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 0;
+    border: 1px solid rgba(230, 50, 41, 0.6);
+    border-radius: 6px;
+    background: rgba(230, 50, 41, 0.75);
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.menu-exit svg { flex: none; }
+
+.menu-exit:hover {
+    background: #e63229;
+    box-shadow: 0 0 14px rgba(230, 50, 41, 0.6);
+}
+
+body.windowed #fullscreen-hint,
+body.pet #fullscreen-hint { display: none; }
+
+/* ============================================================
+   关键词特效层
+   ============================================================ */
+.effect-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+/* 变身动画视频层：变亮混合模式（黑底视频的暗部透明、亮部叠加变亮），与视效/RGB 染色同时作用 */
+#morph-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 990;
+    mix-blend-mode: lighten;
+}
+
+.effect-overlay.flash { animation: flash-anim 0.5s ease-out; }
+
+@keyframes flash-anim {
+    0% { opacity: 0; }
+    30% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.effect-overlay.shake { animation: shake-anim 0.3s ease-out; }
+
+@keyframes shake-anim {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+.effect-overlay.glow { animation: glow-anim 0.8s ease-out; }
+
+@keyframes glow-anim {
+    0% { opacity: 0; box-shadow: inset 0 0 0 rgba(65, 105, 225, 0); }
+    30% { opacity: 0.6; box-shadow: inset 0 0 100px rgba(65, 105, 225, 0.8); }
+    100% { opacity: 0; box-shadow: inset 0 0 0 rgba(65, 105, 225, 0); }
+}
+
+.effect-overlay.pulse { animation: pulse-anim 0.6s ease-out; }
+
+@keyframes pulse-anim {
+    0% { opacity: 0; transform: scale(0.95); }
+    50% { opacity: 0.5; transform: scale(1.02); }
+    100% { opacity: 0; transform: scale(1); }
+}
+
+/* ============================================================
+   变身动画（作用于壁纸画面 / 终端最上层角色）
+   RGB 染色走 JS 的 filter（sepia+hue-rotate），动画走下面的 class。
+   留改造空间：新增专属动画时在此追加 .morph-xxx 类 + keyframes，
+   并在 wallpaper-renderer 的 playMorphAnimation 映射表里登记即可。
+   ============================================================ */
+#wallpaper-stage.morph-flash,
+#pet-layers.morph-flash { animation: morph-flash-anim 0.5s ease-out; }
+
+@keyframes morph-flash-anim {
+    0% { opacity: 0.35; }
+    40% { opacity: 1; }
+    100% { opacity: 1; }
+}
+
+#wallpaper-stage.morph-shake,
+#pet-layers.morph-shake { animation: morph-shake-anim 0.4s ease-out; }
+
+@keyframes morph-shake-anim {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-12px); }
+    40% { transform: translateX(12px); }
+    60% { transform: translateX(-7px); }
+    80% { transform: translateX(7px); }
+}
+
+#wallpaper-stage.morph-glow,
+#pet-layers.morph-glow { animation: morph-glow-anim 0.8s ease-out; }
+
+/* 发光走 opacity 脉动（不用 filter：filter 由 JS 亮度/染色循环独占，避免互相覆盖） */
+@keyframes morph-glow-anim {
+    0% { opacity: 0.55; }
+    40% { opacity: 1; }
+    70% { opacity: 0.75; }
+    100% { opacity: 1; }
+}
+
+#wallpaper-stage.morph-pulse,
+#pet-layers.morph-pulse { animation: morph-pulse-anim 0.6s ease-out; }
+
+@keyframes morph-pulse-anim {
+    0% { transform: scale(0.96); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+/* 透明像素直接露出已经绘制的壁纸及其滤镜。 */
+#startup-transition {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    pointer-events: none;
+}

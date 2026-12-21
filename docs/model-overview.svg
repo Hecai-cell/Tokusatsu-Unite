@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280" font-family="Microsoft YaHei, 'PingFang SC', 'Noto Sans SC', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6faff"/>
+      <stop offset="1" stop-color="#e9f2fe"/>
+    </linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#2f7fe0" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1800" height="1280" fill="url(#bg)"/>
+  <circle cx="1760" cy="40" r="260" fill="#d8e9ff" opacity="0.55"/>
+  <circle cx="40" cy="1260" r="220" fill="#d8e9ff" opacity="0.45"/>
+
+  <!-- 页眉 -->
+  <rect x="60" y="52" width="64" height="6" rx="3" fill="#2f7fe0"/>
+  <text x="60" y="122" fill="#0b2a4a" font-size="50" font-weight="bold" letter-spacing="1">AI 模型配置说明</text>
+  <text x="60" y="170" fill="#5b7a99" font-size="22">本项目使用的本地模型、云端模型与各自的关键作用</text>
+  <rect x="1370" y="62" width="370" height="58" rx="29" fill="#e3efff" stroke="#a9c9f5" stroke-width="2"/>
+  <text x="1555" y="99" text-anchor="middle" fill="#1c5fae" font-size="21" font-weight="bold">本地 AI 服务包 ≈ 25 GB</text>
+
+  <!-- ===== LLM ===== -->
+  <g>
+    <rect x="60" y="212" width="825" height="452" rx="22" fill="#ffffff" stroke="#d6e4f7" stroke-width="2" filter="url(#sh)"/>
+    <rect x="60" y="212" width="825" height="9" rx="4.5" fill="#2f7fe0"/>
+    <rect x="94" y="250" width="66" height="56" rx="14" fill="#e8f1ff" stroke="#bcd6f8"/>
+    <text x="127" y="287" text-anchor="middle" fill="#1c5fae" font-size="21" font-weight="bold">LLM</text>
+    <text x="180" y="276" fill="#0b2a4a" font-size="30" font-weight="bold">LLM 大语言模型</text>
+    <text x="180" y="308" fill="#5b7a99" font-size="19">对话 · 翻译 · 心情判定 · 变身关键词</text>
+    <line x1="94" y1="336" x2="850" y2="336" stroke="#e3eefb" stroke-width="2"/>
+
+    <circle cx="106" cy="392" r="6" fill="#2f7fe0"/>
+    <text x="126" y="400" fill="#1f3a57" font-size="22">云端 / 本地均可，OpenAI 兼容接口（不内置模型）</text>
+
+    <circle cx="106" cy="448" r="6" fill="#2f7fe0"/>
+    <text x="126" y="456" fill="#1f3a57" font-size="22">负责：对话 · 翻译 · 心情判定 · 变身关键词</text>
+
+    <circle cx="106" cy="504" r="6" fill="#2f7fe0"/>
+    <text x="126" y="512" fill="#1f3a57" font-size="22">配置：api_url · model · api_key · temperature</text>
+
+    <circle cx="106" cy="560" r="6" fill="#2f7fe0"/>
+    <text x="126" y="568" fill="#5b7a99" font-size="22">云端地址为空时自动回退本地配置</text>
+  </g>
+
+  <!-- ===== TTS ===== -->
+  <g>
+    <rect x="915" y="212" width="825" height="452" rx="22" fill="#ffffff" stroke="#d6e4f7" stroke-width="2" filter="url(#sh)"/>
+    <rect x="915" y="212" width="825" height="9" rx="4.5" fill="#3d8ef0"/>
+    <rect x="949" y="250" width="66" height="56" rx="14" fill="#e8f1ff" stroke="#bcd6f8"/>
+    <text x="982" y="287" text-anchor="middle" fill="#1c5fae" font-size="21" font-weight="bold">TTS</text>
+    <text x="1035" y="276" fill="#0b2a4a" font-size="30" font-weight="bold">TTS 语音合成</text>
+    <text x="1035" y="308" fill="#5b7a99" font-size="19">IndexTTS 2.5 · 本地 Python 服务</text>
+    <line x1="949" y1="336" x2="1705" y2="336" stroke="#e3eefb" stroke-width="2"/>
+
+    <circle cx="961" cy="392" r="6" fill="#3d8ef0"/>
+    <text x="981" y="400" fill="#1f3a57" font-size="22">本地服务 · 端口 9005 · 显存约 6 GB</text>
+
+    <circle cx="961" cy="448" r="6" fill="#3d8ef0"/>
+    <text x="981" y="456" fill="#1f3a57" font-size="22">24 kHz 采样率 · 零样本声音克隆</text>
+
+    <circle cx="961" cy="504" r="6" fill="#3d8ef0"/>
+    <text x="981" y="512" fill="#1f3a57" font-size="22">参考音频必选 · 内置 21 条音源</text>
+
+    <circle cx="961" cy="560" r="6" fill="#3d8ef0"/>
+    <text x="981" y="568" fill="#5b7a99" font-size="22">可切云端：CosyVoice2 / 豆包 / 阿里云</text>
+  </g>
+
+  <!-- ===== ASR ===== -->
+  <g>
+    <rect x="60" y="696" width="825" height="452" rx="22" fill="#ffffff" stroke="#d6e4f7" stroke-width="2" filter="url(#sh)"/>
+    <rect x="60" y="696" width="825" height="9" rx="4.5" fill="#4fa3ea"/>
+    <rect x="94" y="734" width="66" height="56" rx="14" fill="#e8f1ff" stroke="#bcd6f8"/>
+    <text x="127" y="771" text-anchor="middle" fill="#1c5fae" font-size="21" font-weight="bold">ASR</text>
+    <text x="180" y="760" fill="#0b2a4a" font-size="30" font-weight="bold">ASR 语音识别</text>
+    <text x="180" y="792" fill="#5b7a99" font-size="19">FunASR SenseVoiceSmall · 本地 Python 服务</text>
+    <line x1="94" y1="820" x2="850" y2="820" stroke="#e3eefb" stroke-width="2"/>
+
+    <circle cx="106" cy="876" r="6" fill="#4fa3ea"/>
+    <text x="126" y="884" fill="#1f3a57" font-size="22">本地服务 · 端口 1000 · 显存约 1~1.5 GB</text>
+
+    <circle cx="106" cy="932" r="6" fill="#4fa3ea"/>
+    <text x="126" y="940" fill="#1f3a57" font-size="22">SenseVoiceSmall 模型（约 893 MB）</text>
+
+    <circle cx="106" cy="988" r="6" fill="#4fa3ea"/>
+    <text x="126" y="996" fill="#1f3a57" font-size="22">多语言识别（中 / 英 / 日 等）· 16 kHz</text>
+
+    <circle cx="106" cy="1044" r="6" fill="#4fa3ea"/>
+    <text x="126" y="1052" fill="#5b7a99" font-size="22">仅本地运行，无云端切换</text>
+  </g>
+
+  <!-- ===== BERT ===== -->
+  <g>
+    <rect x="915" y="696" width="825" height="452" rx="22" fill="#ffffff" stroke="#d6e4f7" stroke-width="2" filter="url(#sh)"/>
+    <rect x="915" y="696" width="825" height="9" rx="4.5" fill="#6f8fbf"/>
+    <rect x="949" y="734" width="66" height="56" rx="14" fill="#e8f1ff" stroke="#bcd6f8"/>
+    <text x="982" y="771" text-anchor="middle" fill="#1c5fae" font-size="21" font-weight="bold">BERT</text>
+    <text x="1035" y="760" fill="#0b2a4a" font-size="30" font-weight="bold">BERT 文本分类</text>
+    <text x="1035" y="792" fill="#5b7a99" font-size="19">ERNIE 3.0 base zh · 本地 Python 服务</text>
+    <line x1="949" y1="820" x2="1705" y2="820" stroke="#e3eefb" stroke-width="2"/>
+
+    <circle cx="961" cy="876" r="6" fill="#6f8fbf"/>
+    <text x="981" y="884" fill="#1f3a57" font-size="22">本地服务 · 端口 6007 · 显存约 0.5 GB</text>
+
+    <circle cx="961" cy="932" r="6" fill="#6f8fbf"/>
+    <text x="981" y="940" fill="#1f3a57" font-size="22">ERNIE 3.0 base zh 微调（约 450 MB）</text>
+
+    <circle cx="961" cy="988" r="6" fill="#6f8fbf"/>
+    <text x="981" y="996" fill="#1f3a57" font-size="22">输出：Vision / core memory（是 / 否）</text>
+
+    <circle cx="961" cy="1044" r="6" fill="#6f8fbf"/>
+    <text x="981" y="1052" fill="#5b7a99" font-size="22">遗留服务：主流程未调用，启动时仍会拉起</text>
+  </g>
+
+  <!-- 页脚 -->
+  <text x="60" y="1216" fill="#5b7a99" font-size="21">启动壁纸前须就绪 ASR :1000 / TTS :9005 / BERT :6007（最长等待 480 秒）</text>
+  <text x="1740" y="1216" text-anchor="end" fill="#5b7a99" font-size="21">数据来源：项目配置与服务管理代码</text>
+</svg>
